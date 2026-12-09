@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 10, the list has exactly ten entries with labels 1 through 10. Values below the threshold place no requirement on p, as in the question.",
+      "clause": "domain-and-size",
+      "conclusion": "Every irreducible list in this domain is required to differ from its image under two successive applications of theta.",
+      "definitions": "List.range' 1 n lists 1 through n once each. List.Perm retains exactly those entries and multiplicities in arbitrary order, so the list is the sequence of images of the labels.",
+      "dependencies": "Mathlib's List.range' and List.Perm express the finite symmetric group in one-line form. The Lean binders and natural-number order express the full size range.",
+      "hypotheses": "The condition 10 ≤ n includes the threshold itself. The list permutation hypothesis forces p.length = n and every label to occur exactly once.",
+      "nonvacuity": "For every n ≥ 10 the reverse list [n, …, 1] is admissible and irreducible since each nonempty proper prefix contains n.",
+      "quantifiers": "The two universal binders range over every natural n meeting the lower bound and every one-line list representing a permutation of [n].",
+      "scope_and_credit": "Section 2, page 2 defines the domain. Archer and Laudone impose no pattern-avoidance restriction in Section 6, page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton orbit contributes its starting label once because its first iterate returns immediately. A full-length cycle of size n also fits the scan of the first n positive iterates.",
+      "clause": "fundamental-bijection",
+      "conclusion": "Filtering the increasing list of labels keeps exactly one maximum per cycle. Concatenation of its orbit words gives the paper's one-line theta(p) and contains each label once, so the second application uses the same domain.",
+      "definitions": "The image of label x is p.getD (x − 1) 0. After m, cycleFrom follows positive iterates of that image and stops immediately before the first return to m. IsLeader holds when every label in the cycle is at most m.",
+      "dependencies": "The frozen definitions use Mathlib's list lookup, range, iteration, takeWhile and flatMap. The fixed TrureTuring ThetaFixedDefs and ArcherCyclicDefs use the same cycle-reading and indexing conventions.",
+      "hypotheses": "The List.Perm hypothesis makes the image a bijection of the valid labels. Every orbit remains in range, returns within p.length steps and uses a valid list index.",
+      "nonvacuity": "The eight labels in the paper's example omit 6 and include 9. Relabeling them in increasing order gives 41352876, whose standard cycles (3)(5,2,1,4)(7)(8,6) give 35214786 and exercise singleton and longer cycles.",
+      "quantifiers": "For a valid p, theta considers each m from 1 through p.length and scans the forward orbit from m before selecting the unique maximum of each cycle.",
+      "scope_and_credit": "Section 2, page 2 of Archer and Laudone gives the cycle convention and credits [14, page 30] for the fundamental bijection. The two authors are credited for the size question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 a cut exists exactly when the first image is 1. At k = n − 1 a cut exists exactly when the last image is n. Both cuts are tested, while the empty and full cuts lie outside the range.",
+      "clause": "irreducibility",
+      "conclusion": "The Lean predicate excludes all nontrivial direct-sum decompositions, matching irreducibility in the paper.",
+      "definitions": "The prefix p.take k lists the images of the first k labels. It permutes [k] exactly when its image set equals [k]. The remaining entries then form a permutation of the other labels, giving the direct sum across k.",
+      "dependencies": "The equivalence uses only the meaning of List.Perm, List.take and List.range' together with the distinct labels ensured by the domain.",
+      "hypotheses": "Under the symmetric-group hypothesis all entries are distinct, so the prefix image set criterion agrees with list permutation. Every such cut has two nonempty sides.",
+      "nonvacuity": "At size 10 the reverse permutation satisfies the predicate because each tested prefix starts with 10. The identity supplies a valid permutation failing the predicate already at k = 1.",
+      "quantifiers": "Because p.length = n, List.range' 1 (p.length − 1) covers every cut 1 ≤ k < n.",
+      "scope_and_credit": "This is the direct-sum notion of irreducibility from Archer and Laudone, Section 2, page 3, sometimes called indecomposability or connectedness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target applies at n = 10 as well as at all larger sizes. The paper's total counts through n = 11 leave sizes above 11 to the universal question.",
+      "clause": "proposed-upper-bound",
+      "conclusion": "The final inequality is the positive proposition posed as a question, the assertion that there is no irreducible fixed point of theta squared at any size at least 10.",
+      "definitions": "The square of the fundamental bijection means applying the same transformation twice to a one-line permutation. The fixed-point equation compares the resulting list with the input list.",
+      "dependencies": "The Lean proposition depends on the definitions of valid lists, cycle reading and irreducibility. The proof of its negation uses the frozen Target and evaluates the witness using decide.",
+      "hypotheses": "The only mathematical restrictions are the stated length bound, membership in S_n and irreducibility. The permutation may have any disjoint-cycle structure.",
+      "nonvacuity": "At n = 12, the permutation [3, 6, 11, 9, 7, 10, 4, 12, 8, 5, 2, 1] meets the hypotheses and is fixed after two applications. The compiled declaration proves the negation of the frozen proposition.",
+      "quantifiers": "For all n ≥ 10 and each permutation p of [n], the condition of irreducibility implies that theta(theta(p)) differs from p.",
+      "scope_and_credit": "Kassie Archer and Robert P. Laudone pose the bound in arXiv:2407.06338v1, Section 6, page 20. Proposition 6.2 gives a lower bound. The adjacent enumeration, cycle classification and general-iterate questions have their own conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35070235c085cd952201c91c978124067d04ba4213c8a945867403166cc67557",
+  "repository": "lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit",
+  "reviewer_operation": "site-review-BBZtrqHC2qG0UZMS7IDEZZEQ8be3fRGkfwnWUHUY1PA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph after Proposition 6.2 asks about all irreducible permutations fixed by theta squared for n at least ten. The manuscript records the exact threshold, full symmetric group, standard cycle convention and equivalent invariant-prefix test for irreducibility. The Lean quantifiers range over that group via List.Perm, the cycle scan visits one copy of each label, each potential nontrivial direct-sum cut is tested, and the final inequality has the proposed direction. The original source leaves the size assertion open and attributes its lower bound to Proposition 6.2.",
+  "source_digest": "1bf4bdd99d6e4ac6dce6af8a48d426758c36128049947fada7f12810c8881193",
+  "target_id": "proposition"
+}
