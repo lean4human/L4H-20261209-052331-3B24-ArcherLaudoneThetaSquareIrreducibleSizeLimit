@@ -24,6 +24,30 @@
           "value": "由引理 2.1，$\\theta^2$ 固定的排列的各个不可约直和分量也由 $\\theta^2$ 固定。若所问的长度上界成立，命题 6.2 中的计数下界便可取等。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound starts at n = 10. Singleton cycles are read once, and cycles of full size return within n successors. The proper cut search includes k = 1 and k = n − 1.",
+        "correspondence": {
+          "conclusion": "For every permitted n, there is no irreducible permutation p in S_n with theta(theta(p)) = p.",
+          "correspondence": "List.Perm enforces exactly the labels [n]. Successor lookup and first return recover each disjoint orbit, and the maximum filter orders them as in Section 2. The initial segments in the Lean predicate are precisely the possible direct-sum cuts.",
+          "definitions": "A permutation is a one-line list of the labels [n]. The fundamental bijection concatenates cycles started at their maxima in increasing order of these maxima. A permutation is irreducible when it has no nontrivial direct-sum cut.",
+          "hypotheses": "Every integer n ≥ 10 corresponds to a natural n satisfying 10 ≤ n. The permutation ranges over the full S_n and is required to be irreducible.",
+          "reviewer": "site-review-BBZtrqHC2qG0UZMS7IDEZZEQ8be3fRGkfwnWUHUY1PA",
+          "scope": "The target records the affirmative assertion underlying the unnumbered size question after Proposition 6.2. Section 6 separately asks for exact counts at the second iterate, a cycle classification, and counts for arbitrary iterates.",
+          "source_statement": "Kassie Archer and Robert P. Laudone, Pattern avoidance and the fundamental bijection, arXiv:2407.06338v1, 8 July 2024, Section 6, printed and PDF page 20, first paragraph after Proposition 6.2."
+        },
+        "dependencies": "The frozen target elaborates with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its dependencies are Mathlib list operations and function iteration. The counterexample imports Target.",
+        "domains": "The size and labels are natural numbers. Labels run from 1 through n, p ranges over all one-line representatives of S_n, and the proper cut sizes run from 1 through n − 1.",
+        "evidence": {
+          "audit_sha256": "b8648c9e0d5c1bb124e1a6476aef96b851313d247e30e9b149c661c6f44ea3f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35070235c085cd952201c91c978124067d04ba4213c8a945867403166cc67557"
+        },
+        "nonvacuity": "The reverse permutation is irreducible at each permitted size. A verified irreducible list of size twelve gives a fixed-point counterexample to the universal statement.",
+        "preparer": "site-publication-3c3ff74833e27ce2664aa582df2060355bf6cd64",
+        "reviewer": "site-review-BBZtrqHC2qG0UZMS7IDEZZEQ8be3fRGkfwnWUHUY1PA",
+        "source_sha256": "1bf4bdd99d6e4ac6dce6af8a48d426758c36128049947fada7f12810c8881193",
+        "target_digest": "de2702738696a5fccb2458823230e1af1db1c78168456e432c18dbc8f9220bdc"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "3c3ff74833e27ce2664aa582df2060355bf6cd64",
         "sha256": "1bf4bdd99d6e4ac6dce6af8a48d426758c36128049947fada7f12810c8881193"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de2702738696a5fccb2458823230e1af1db1c78168456e432c18dbc8f9220bdc"
     }
   }
