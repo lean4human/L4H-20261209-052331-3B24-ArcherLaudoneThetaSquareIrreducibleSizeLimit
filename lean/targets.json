@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052331-3B24-ArcherLaudoneThetaSquareIrreducibleSizeLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. For $\\pi\\in S_n$, write each disjoint cycle with its largest element first, order the cycles by increasing largest element, and erase the parentheses. Read the resulting list as the one-line notation of the fundamental bijection $\\theta(\\pi)$. Call $\\pi$ irreducible if $\\pi(\\{1,\\ldots,k\\})\\ne\\{1,\\ldots,k\\}$ for every integer $1\\le k<n$.\n\nIs it true that for every integer $n\\ge 10$ there are no irreducible permutations $\\pi\\in S_n$ satisfying $\\theta(\\theta(\\pi))=\\pi$?",
+          "title": "Archer–Laudone’s question on the size of irreducible permutations fixed by the square of the fundamental bijection",
+          "value": "By Lemma 2.1, the irreducible direct-sum components of a $\\theta^2$-fixed permutation are themselves $\\theta^2$-fixed. The proposed size limit would make the lower bound in Proposition 6.2 an equality."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 是 $[n]=\\{1,\\ldots,n\\}$ 的排列集合。对 $\\pi\\in S_n$，将每个不交循环的最大元素写在首位，按这些最大元素递增的顺序排列各循环，然后去掉括号。将所得列表读作排列 $\\theta(\\pi)$ 的单行记法，这就定义了基本双射。若对每个整数 $1\\le k<n$ 都有 $\\pi(\\{1,\\ldots,k\\})\\ne\\{1,\\ldots,k\\}$，则称 $\\pi$ 不可约。\n\n对每个整数 $n\\ge 10$，是否都不存在满足 $\\theta(\\theta(\\pi))=\\pi$ 的不可约排列 $\\pi\\in S_n$？",
+          "title": "Archer–Laudone 关于基本双射二次迭代所固定的不可约排列的长度问题",
+          "value": "由引理 2.1，$\\theta^2$ 固定的排列的各个不可约直和分量也由 $\\theta^2$ 固定。若所问的长度上界成立，命题 6.2 中的计数下界便可取等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "arXiv:2407.06338v1, §6, printed p. 20, first paragraph after Proposition 6.2. The authors ask whether “for n ≥ 10 there are no irreducible permutations τ ∈ Sₙ with θ²(τ) = τ.”",
+        "path": "README.md",
+        "prior_credit": "Archer and Laudone prove the lower bound in Proposition 6.2 using irreducible permutations of sizes 1, 2, 4 and 9 fixed by the square of the fundamental bijection. They report the total numbers of fixed permutations through size 11.",
+        "revision": "3c3ff74833e27ce2664aa582df2060355bf6cd64",
+        "sha256": "1bf4bdd99d6e4ac6dce6af8a48d426758c36128049947fada7f12810c8881193"
+      },
+      "state": "preparing",
+      "target_digest": "de2702738696a5fccb2458823230e1af1db1c78168456e432c18dbc8f9220bdc"
+    }
+  }
 }
